@@ -1,0 +1,376 @@
+HTML
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghaisani Shift-Tag Cipher</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0f172a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: #334155;
+      --success: #34d399;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 36px 16px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .meta-pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .meta-pill strong {
+      color: var(--text);
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    input[type="number"], textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      margin-bottom: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="number"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-encrypt {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #09111e;
+    }
+
+    .btn-decrypt {
+      background: #334155;
+      color: var(--text);
+      border: 1px solid #475569;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-copy {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .result-box {
+      margin-top: 22px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: none;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .result-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .row {
+      margin-bottom: 12px;
+    }
+
+    .row:last-child {
+      margin-bottom: 0;
+    }
+
+    .row-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      word-break: break-word;
+      background: rgba(30, 41, 59, 0.65);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(51, 65, 85, 0.7);
+    }
+
+    .copied-note {
+      font-size: 0.78rem;
+      color: var(--success);
+      margin-left: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div>
+          <h1>Ghaisani Shift-Tag Cipher</h1>
+          <p class="subtitle">Substitusi angka tergeser (mod 26) + tag huruf identitas nama</p>
+        </div>
+        <span class="badge">Custom Symmetric Cipher</span>
+      </div>
+
+      <div class="meta-bar">
+        <div class="meta-pill">Format: <strong>[01-26][Tag]</strong> tanpa pemisah</div>
+        <div class="meta-pill">Name Tag: <strong>GHAISANIINTERNISTI</strong></div>
+      </div>
+
+      <form id="cipherForm" onsubmit="return false;">
+        <label for="key">Key Pergeseran (Angka)</label>
+        <input id="key" type="number" value="3" required>
+
+        <label for="teks">Input Teks (Plaintext atau Ciphertext)</label>
+        <textarea id="teks" placeholder="Contoh plaintext: mie sukses isi dua rasa rendang&#10;Contoh ciphertext: 23G08H22A" required></textarea>
+
+        <div class="actions">
+          <button type="button" class="btn-encrypt" onclick="handleEncrypt()">Encrypt</button>
+          <button type="button" class="btn-decrypt" onclick="handleDecrypt()">Decrypt</button>
+          <button type="button" class="btn-ghost" onclick="fillSample()">Isi Contoh</button>
+        </div>
+      </form>
+
+      <div id="resultBox" class="result-box">
+        <div class="result-header">
+          <span id="resultTitle" class="result-title">Hasil</span>
+          <div>
+            <button type="button" class="btn-copy" onclick="copyResult()">Salin Hasil</button>
+            <span id="copiedNote" class="copied-note">Tersalin!</span>
+          </div>
+        </div>
+
+        <div id="normRow" class="row" style="display: none;">
+          <div class="row-label">Normalisasi (A-Z)</div>
+          <div id="normText" class="mono"></div>
+        </div>
+
+        <div class="row">
+          <div class="row-label">Output</div>
+          <div id="outputText" class="mono"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const NAME_KEY = "GHAISANIINTERNISTI";
+
+    function mod(n, m) {
+      return ((n % m) + m) % m;
+    }
+
+    function normalizeText(text) {
+      return (text || "").toUpperCase().replace(/[^A-Z]/g, "");
+    }
+
+    function looksLikeCiphertext(text) {
+      const cleaned = (text || "").trim().toUpperCase().replace(/\s+/g, "");
+      if (cleaned.length < 3 || cleaned.length % 3 !== 0) return false;
+      return /^(?:\d{2}[A-Z])+$/.test(cleaned);
+    }
+
+    function encryptText(plaintext, key) {
+      if (looksLikeCiphertext(plaintext)) return "?";
+      const clean = normalizeText(plaintext);
+      if (!clean) return "";
+
+      const shift = mod(Number(key) || 0, 26);
+      let out = "";
+      for (let i = 0; i < clean.length; i++) {
+        const idx = ALPHABET.indexOf(clean[i]);
+        const num = mod(idx + shift, 26) + 1;
+        const tag = NAME_KEY[i % NAME_KEY.length];
+        out += String(num).padStart(2, "0") + tag;
+      }
+      return out;
+    }
+
+    function decryptText(ciphertext, key) {
+      const cleaned = (ciphertext || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (!cleaned) return "";
+
+      const matches = [...cleaned.matchAll(/(\d{2})([A-Z])/g)];
+      if (matches.length === 0) return "?";
+
+      const shift = mod(Number(key) || 0, 26);
+      let out = "";
+      for (const m of matches) {
+        const num = parseInt(m[1], 10);
+        const oldIdx = mod(num - 1 - shift, 26);
+        out += ALPHABET[oldIdx];
+      }
+      return out;
+    }
+
+    function handleEncrypt() {
+      const key = document.getElementById("key").value;
+      const teks = document.getElementById("teks").value;
+      const norm = normalizeText(teks);
+      const hasil = encryptText(teks, key);
+
+      document.getElementById("resultBox").style.display = "block";
+      document.getElementById("resultTitle").innerText = "Hasil Enkripsi";
+      document.getElementById("normRow").style.display = "block";
+      document.getElementById("normText").innerText = norm;
+      document.getElementById("outputText").innerText = hasil;
+    }
+
+    function handleDecrypt() {
+      const key = document.getElementById("key").value;
+      const teks = document.getElementById("teks").value;
+      const hasil = decryptText(teks, key);
+
+      document.getElementById("resultBox").style.display = "block";
+      document.getElementById("resultTitle").innerText = "Hasil Dekripsi";
+      document.getElementById("normRow").style.display = "none";
+      document.getElementById("outputText").innerText = hasil;
+    }
+
+    function fillSample() {
+      document.getElementById("key").value = 3;
+      document.getElementById("teks").value = "mie sukses isi dua rasa rendang";
+    }
+
+    function copyResult() {
+      const el = document.getElementById("outputText");
+      if (!el) return;
+      navigator.clipboard.writeText(el.innerText).then(() => {
+        const note = document.getElementById("copiedNote");
+        note.style.display = "inline";
+        setTimeout(() => { note.style.display = "none"; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
